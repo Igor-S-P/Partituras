@@ -10,4 +10,4 @@ class Voice(Base):
     author = Column(String)
 
     song_id = Column(Integer, ForeignKey("songs.id"))
-    song = relationship("Song", back_populates="songs")
+    song = relationship("Song", back_populates="voices")

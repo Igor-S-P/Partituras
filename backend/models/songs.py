@@ -9,4 +9,4 @@ class Song(Base):
     name = Column(String)
     author = Column(String)
 
-    voices = relationship("Voice", back_populates="voice")
+    voices = relationship("Voice", back_populates="song")
