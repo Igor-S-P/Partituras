@@ -6,8 +6,8 @@ class Voice(Base):
     __tablename__ = "voices"
 
     id = Column(Integer, primary_key=True, autoincrement=True)
-    name = Column(String)
-    author = Column(String)
+    voice_name = Column(String)
+    path = Column(String)
 
     song_id = Column(Integer, ForeignKey("songs.id"))
     song = relationship("Song", back_populates="voices")
