@@ -86,5 +86,19 @@ async def save_backup(
     except ClientError as e:
         raise HTTPException(status_code=500, detail=str(e))
 
-
+@router.get("/loadBackup")
+async def load_backup(
+    s3_client = Depends(get_s3_client)
+):
+    key = "backups/database.sqlite"
+    
+    try:
+        s3_client.download_file(
+            Bucket=BUCKET_NAME,
+            Key=key,
+            Filename="database.sqlite"
+        )
+        return {"message": f"Backup descargada con exito"}
+    except ClientError as e:
+        raise HTTPException(status_code=500, detail=str(e))
 
