@@ -1,6 +1,6 @@
 import os
 from fastapi import APIRouter, UploadFile, File, Depends, HTTPException
-from src.services.files_service import _create_song_, _change_path_voice_, _find_song_by_voice_name_, _create_voice_, Song, Voice
+from src.services.files_service import _backup_database_, _create_song_, _change_path_voice_, _find_song_by_voice_name_, _create_voice_, Song, Voice
 from botocore.exceptions import ClientError
 from config.s3 import get_s3_client
 
@@ -67,3 +67,24 @@ async def upload_voice_existing_song(
         return {"message": f"Archivo '{fileName}' subido con éxito"}
     except ClientError as e:
         raise HTTPException(status_code=500, detail=str(e))
+
+@router.get("/backupDB")
+async def save_backup(
+    s3_client = Depends(get_s3_client)
+):
+
+    file = await _backup_database_()
+    
+    try:
+        s3_client.upload_fileobj(
+            file.file,
+            BUCKET_NAME,
+            "backups/" + file.filename,
+            ExtraArgs={"ContentType": file.content_type}
+        )
+        return {"message": f"Backup subido con exito"}
+    except ClientError as e:
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+
